@@ -1,0 +1,26 @@
+title: DNS-запрос к сервисам туннелирования и обмена файлами
+id: d3200fa4-64a3-58ee-8811-9a79e0d285cd
+status: test
+description: Обращение к сервисам, используемым для доставки нагрузки и туннелей.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.command-and-control
+    - attack.t1102
+    - attack.t1572
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith:
+            - '.ngrok.io'
+            - '.ngrok-free.app'
+            - 'pastebin.com'
+            - 'transfer.sh'
+            - 'raw.githubusercontent.com'
+            - '.duckdns.org'
+    condition: selection
+falsepositives:
+    - Разработчики
+level: medium

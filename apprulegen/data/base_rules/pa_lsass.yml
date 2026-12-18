@@ -1,0 +1,19 @@
+title: Доступ к памяти процесса LSASS
+id: abb83e6c-46a9-5dcb-88aa-f7ac2bb46532
+status: test
+description: Открытие процесса LSASS другим процессом.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_access
+    product: windows
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+    condition: selection
+falsepositives:
+    - Антивирусное ПО
+level: critical

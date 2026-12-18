@@ -1,0 +1,22 @@
+title: Сетевое соединение процесса PowerShell
+id: 6623ccac-6431-5ee5-94d5-3ba086f02556
+status: test
+description: Исходящее соединение интерпретатора PowerShell.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+        Initiated: 'true'
+    condition: selection
+falsepositives:
+    - Сценарии администрирования
+level: medium

@@ -1,0 +1,6 @@
+# Средства проверки качества (ТЗ, требования к разработке)
+ruff
+mypy
+bandit
+pip-audit
+pyinstaller

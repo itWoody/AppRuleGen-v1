@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apprulegen"
+version = "1.0.1"
+description = "СЗИ: формирование правил обнаружения вторжений для IDS/SIEM на основе модели легитимного поведения"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0", "python-evtx>=0.8.1", "pySigma>=1.0", "pywin32>=306; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+siem = ["pySigma-backend-splunk", "pySigma-backend-elasticsearch", "pySigma-backend-kusto"]
+
+[project.scripts]
+apprulegen = "apprulegen.cli:main"
+
+[project.gui-scripts]
+apprulegen-gui = "apprulegen.gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["apprulegen*"]
+
+[tool.setuptools.package-data]
+apprulegen = ["data/base_rules/*.yml", "data/*.jsonl"]
+
+[tool.ruff]
+line-length = 120

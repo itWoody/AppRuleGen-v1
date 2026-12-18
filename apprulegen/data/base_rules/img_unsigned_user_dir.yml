@@ -1,0 +1,23 @@
+title: Загрузка неподписанной библиотеки из каталога пользователя
+id: d3e547bf-23d0-52d5-a797-765e799d200c
+status: test
+description: Загрузка неподписанного модуля из каталога, доступного пользователю на запись.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.persistence
+    - attack.t1574.002
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection:
+        ImageLoaded|contains:
+            - '\AppData\'
+            - '\Downloads\'
+            - '\Users\Public\'
+        Signed: 'false'
+    condition: selection
+falsepositives:
+    - Подключаемые модули приложений
+level: medium

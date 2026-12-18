@@ -1,0 +1,21 @@
+title: Сетевой вход с проверкой подлинности NTLM
+id: cd8b091d-8f02-5826-a2c7-398448369046
+status: test
+description: Сетевой вход по протоколу NTLM (возможна передача хеша).
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.lateral-movement
+    - attack.t1550.002
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+        LogonType: 3
+        AuthenticationPackageName: 'NTLM'
+    condition: selection
+falsepositives:
+    - Доступ к файловым ресурсам
+level: low

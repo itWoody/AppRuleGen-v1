@@ -1,0 +1,19 @@
+title: Разведка доменных отношений nltest
+id: ab3c6812-3f9c-5304-a08a-1adcd0e152f5
+status: test
+description: Получение списка контроллеров домена и доверительных отношений.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.discovery
+    - attack.t1482
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\nltest.exe'
+    condition: selection
+falsepositives:
+    - Диагностика домена
+level: medium

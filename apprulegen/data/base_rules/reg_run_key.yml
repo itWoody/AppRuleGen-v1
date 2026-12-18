@@ -1,0 +1,19 @@
+title: Изменение ключа автозапуска Run
+id: ae2c6ac8-46d0-5bc4-8aa0-0750ffc9fbb6
+status: test
+description: Запись значения в ключ автозапуска.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        TargetObject|contains: '\CurrentVersion\Run'
+    condition: selection
+falsepositives:
+    - Программы установки и обновления
+level: medium

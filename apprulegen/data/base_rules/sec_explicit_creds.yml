@@ -1,0 +1,19 @@
+title: Вход с явным указанием учётных данных
+id: c74c2f6b-3c5f-525e-99b7-0254e40f314c
+status: test
+description: Использование явных учётных данных (событие 4648).
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.lateral-movement
+    - attack.t1078
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4648
+    condition: selection
+falsepositives:
+    - Администрирование, runas
+level: low

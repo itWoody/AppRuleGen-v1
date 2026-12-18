@@ -1,0 +1,19 @@
+title: Установлена служба
+id: 2c3e3d82-cd95-5f04-a35f-03a5515bc2e3
+status: test
+description: Установка новой службы (событие 7045).
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.persistence
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 7045
+    condition: selection
+falsepositives:
+    - Программы обновления
+level: medium

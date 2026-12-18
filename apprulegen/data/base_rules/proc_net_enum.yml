@@ -1,0 +1,27 @@
+title: Перечисление учётных записей и групп утилитой net
+id: 9f495872-445b-5339-8e8c-4e35a7708b1b
+status: test
+description: Получение сведений о пользователях, группах и сетевых ресурсах.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.discovery
+    - attack.t1087
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+    selection_cli:
+        CommandLine|contains:
+            - ' user'
+            - ' group'
+            - ' localgroup'
+            - ' use '
+    condition: all of selection_*
+falsepositives:
+    - Сценарии входа, работа администраторов
+level: low

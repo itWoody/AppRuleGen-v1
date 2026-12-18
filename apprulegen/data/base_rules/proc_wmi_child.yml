@@ -1,0 +1,23 @@
+title: Командный интерпретатор, порождённый WmiPrvSE
+id: 68377e7b-ac08-58c2-82fe-8fecddc6cb48
+status: test
+description: Выполнение команд через WMI.
+author: AppRuleGen (базовый набор для демонстрации)
+date: 2026-10-01
+tags:
+    - attack.execution
+    - attack.t1047
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\WmiPrvSE.exe'
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection
+falsepositives:
+    - Системы мониторинга, использующие WMI
+level: medium
